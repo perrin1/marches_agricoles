@@ -1,0 +1,26 @@
+data/brut/*
+data/intermediaire/*
+data/final/*
+!data/**/.gitkeep
+
+# rapports/figures/*
+!rapports/figures/.gitkeep
+
+.ipynb_checkpoints/
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+
+Thumbs.db
+desktop.ini
