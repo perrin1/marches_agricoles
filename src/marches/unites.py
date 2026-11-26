@@ -1,5 +1,5 @@
 """Harmonisation des unités de vente — partie B, et A6.
- 
+
 """
 
 from __future__ import annotations
@@ -17,9 +17,9 @@ __all__ = [
     "prix_kg_naif",
     "reference_par_produit",
 ]
- 
+
 _SEUIL_ANOMALIE = 2.5
- 
+
 _SEUIL_TONNE = 100.0
 
 
@@ -106,7 +106,7 @@ def detecter_changement_unite(
             {
                 "marche": str(marche),
                 "unite_declaree": periode["unite_vente"].iloc[0],
-                "mois_anormaux": int(len(anormaux)),
+                "mois_anormaux": len(anormaux),
                 "debut": str(anormaux.index.min()),
                 "fin": str(anormaux.index.max()),
                 "bascule": str(anormaux.index.max() + 1),

@@ -119,7 +119,7 @@ def detecter_chocs(
                     "produit": str(produit),
                     "debut": mois.min().strftime("%Y-%m"),
                     "fin": mois.max().strftime("%Y-%m"),
-                    "duree_mois": int(len(mois)),
+                    "duree_mois": len(mois),
                     "glissement_median_%": round(100 * brut, 1),
                     "tendance_de_fond_%": round(100 * normal, 1),
                     "amplitude_corrigee_%": round(100 * ((1 + brut) / (1 + normal) - 1), 1),
@@ -137,7 +137,7 @@ def detecter_chocs(
 def comparer_traitements_des_trous(
     df: pd.DataFrame, *, valeur: str = "prix_kg"
 ) -> pd.DataFrame:
-    """Compare quatre façons de traiter une période sans collecte. 
+    """Compare quatre façons de traiter une période sans collecte.
     * `ignorer` — la moyenne nationale est calculée sur les marchés présents.
       Elle change de composition en cours de route : si le marché absent est
       bon marché, le pays paraît s'enchérir sans qu'aucun prix n'ait bougé.
@@ -147,7 +147,7 @@ def comparer_traitements_des_trous(
       mais une tendance figée pendant cinq mois.
     * `panel_constant` — on ne garde que les marchés présents sur **toute** la
       période. La composition ne change jamais ; on perd un marché.
- 
+
     """
     travail = df.dropna(subset=[valeur]).copy()
     travail["mois"] = travail["date"].dt.to_period("M")
@@ -172,7 +172,7 @@ def comparer_traitements_des_trous(
 
 
 def pente_annuelle(serie: pd.Series) -> float:
-    """Pente d'une régression linéaire, en unité par an. 
+    """Pente d'une régression linéaire, en unité par an.
     """
     propre = serie.dropna()
     if len(propre) < 3:

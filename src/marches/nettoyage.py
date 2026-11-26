@@ -41,7 +41,7 @@ def convention_des_dates(serie: pd.Series) -> dict[str, object]:
     second = pd.to_numeric(morceaux.str[1], errors="coerce")
 
     return {
-        "lignes": int(len(slash)),
+        "lignes": len(slash),
         "max_premier": int(premier.max()),
         "max_second": int(second.max()),
         "format_slash": "%d/%m/%Y" if premier.max() > 12 else "%m/%d/%Y",
@@ -185,7 +185,7 @@ def detecter_doublons(df: pd.DataFrame) -> dict[str, object]:
     return {
         "lignes_identiques": int(exacts.sum()),
         "identifiants_repetes": int(df["releve_id"].duplicated().sum()),
-        "lignes_en_groupe_multiple": int(len(en_groupe)),
+        "lignes_en_groupe_multiple": len(en_groupe),
         "groupes_multiples": int(en_groupe.groupby(list(_CLE_RELEVE)).ngroups),
         "groupes_a_prix_divergents": int(prix_differents),
     }
@@ -208,7 +208,7 @@ def resoudre_doublons(df: pd.DataFrame) -> pd.DataFrame:
             agregations[colonne] = "first"
 
     return (
-        df.sort_values(cles + ["releve_id"])
+        df.sort_values([*cles, "releve_id"])
         .groupby(cles, dropna=False, as_index=False)
         .agg(agregations)
     )

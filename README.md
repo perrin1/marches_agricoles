@@ -50,7 +50,8 @@ jupyter notebook notebooks/
 | `02_unites.ipynb` | `releves_prix_kg.parquet` | le précédent |
 | `03_temporel.ipynb` | `serie_mensuelle_produit.parquet` | `releves_prix_kg` |
 | `04_simpson.ipynb` | les tableaux de `data/final/` | `releves_prix_kg` |
-| `05_synthese.ipynb` | `rapports/synthese.md` | tout |
+| `05_variables.ipynb` | `releves_enrichis.parquet` | `releves_prix_kg` |
+| `06_synthese.ipynb` | les tableaux de `data/final/` et 8 figures | `releves_enrichis` |
 
 ## Où se trouve chaque partie du barème
 
@@ -77,6 +78,11 @@ dans les cinq notebooks sans le recopier, et de le tester.
 | **D3** graphique de l'inversion | `graphiques.nuage_simpson` | 04, cellule 10 |
 | **D5** moyenne simple/pondérée | `simpson.prix_national`, `poids_des_marches` | 04, cellules 15-18 |
 | **D6** tendances opposées | `simpson.tendances_par_methode` | 04, cellule 20 |
+| **E** cinq variables + une inventée | `variables.enrichir`, `ajouter_tension_offre` | 05 |
+| **E** piège enquêteur | `variables.estimer_biais_enqueteur` | 05, cellule 25 |
+| **F1** huit graphiques commentés | `graphiques` | 06, cellules 3 à 18 |
+| **F2** classement des marchés | `synthese.classement_expose`, `comparer_deux_marches` | 06, cellules 21 à 32 |
+| **F3-F4** rapport de deux pages | — | `rapports/synthese.md` |
 
 ## Vérifications
 
